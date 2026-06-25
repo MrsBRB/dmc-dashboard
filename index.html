@@ -8,413 +8,201 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface-2: #222; --surface-3: #2a2a2a;
+  --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14);
+  --text: #f0ede8; --text-2: #9a9690; --text-3: #5a5754;
+  --pink: #ff4fa0; --pink-dim: rgba(255,79,160,0.12); --pink-border: rgba(255,79,160,0.25);
+  --gold: #f5c842; --gold-dim: rgba(245,200,66,0.10);
+  --green: #3dcc7e; --green-dim: rgba(61,204,126,0.10);
+  --red: #ff5252; --red-dim: rgba(255,82,82,0.10);
+  --amber: #ffab40; --amber-dim: rgba(255,171,64,0.10);
+  --blue: #5b9cf6; --blue-dim: rgba(91,156,246,0.10);
+  --r: 10px; --r-sm: 6px;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5; min-height: 100vh; }
 
-  :root {
-    --bg: #0f0f0f;
-    --surface: #1a1a1a;
-    --surface-2: #222222;
-    --border: rgba(255,255,255,0.08);
-    --border-strong: rgba(255,255,255,0.14);
-    --text: #f0ede8;
-    --text-secondary: #9a9690;
-    --text-muted: #5a5754;
-    --pink: #ff4fa0;
-    --pink-dim: rgba(255,79,160,0.12);
-    --pink-border: rgba(255,79,160,0.25);
-    --gold: #f5c842;
-    --gold-dim: rgba(245,200,66,0.10);
-    --green: #3dcc7e;
-    --green-dim: rgba(61,204,126,0.10);
-    --red: #ff5252;
-    --red-dim: rgba(255,82,82,0.10);
-    --amber: #ffab40;
-    --amber-dim: rgba(255,171,64,0.10);
-    --blue: #5b9cf6;
-    --blue-dim: rgba(91,156,246,0.10);
-    --radius: 10px;
-    --radius-sm: 6px;
-  }
+/* Header */
+.header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 58px; position: sticky; top: 0; z-index: 100; }
+.logo { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 28px; height: 28px; background: var(--pink); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.sync-badge { font-size: 11px; color: var(--text-3); background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; display: flex; align-items: center; gap: 5px; }
+.sync-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+.btn-sync { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--r-sm); color: var(--text-2); cursor: pointer; transition: all 0.15s; }
+.btn-sync:hover { color: var(--text); border-color: var(--pink); }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    min-height: 100vh;
-  }
+/* Layout */
+.main { max-width: 1280px; margin: 0 auto; padding: 1.75rem 2rem; }
 
-  /* ── Header ── */
-  .header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 60px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .logo-paw {
-    width: 28px;
-    height: 28px;
-    background: var(--pink);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
-  .header-meta {
-    font-size: 12px;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 5px;
-  }
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 2rem; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.1rem 1.25rem; transition: border-color 0.2s; }
+.kpi:hover { border-color: var(--border-strong); }
+.kpi-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 8px; }
+.kpi-value { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 5px; }
+.kpi-sub { font-size: 11px; color: var(--text-3); }
+.c-pink { color: var(--pink); } .c-gold { color: var(--gold); } .c-green { color: var(--green); } .c-red { color: var(--red); } .c-blue { color: var(--blue); }
 
-  /* ── Layout ── */
-  .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+/* Tabs */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+.tab { font-size: 13px; font-weight: 500; padding: 9px 18px; cursor: pointer; color: var(--text-3); background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s; font-family: 'Inter', sans-serif; }
+.tab:hover { color: var(--text-2); }
+.tab.active { color: var(--pink); border-bottom-color: var(--pink); }
+.panel { display: none; }
+.panel.active { display: block; }
 
-  /* ── KPI Row ── */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 2rem;
-  }
-  .kpi-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    transition: border-color 0.2s;
-  }
-  .kpi-card:hover { border-color: var(--border-strong); }
-  .kpi-label {
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-  }
-  .kpi-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .kpi-sub { font-size: 11px; color: var(--text-muted); }
-  .kpi-pink { color: var(--pink); }
-  .kpi-gold { color: var(--gold); }
-  .kpi-green { color: var(--green); }
-  .kpi-red { color: var(--red); }
+/* Table */
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+thead { background: var(--surface-2); }
+th { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.015); }
+tr.flagged td { background: rgba(255,82,82,0.04); }
 
-  /* ── Tabs ── */
-  .tabs {
-    display: flex;
-    gap: 2px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 1.5rem;
-  }
-  .tab {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 10px 18px;
-    cursor: pointer;
-    color: var(--text-muted);
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    transition: color 0.15s;
-    font-family: 'Inter', sans-serif;
-  }
-  .tab:hover { color: var(--text-secondary); }
-  .tab.active { color: var(--pink); border-bottom-color: var(--pink); }
-  .panel { display: none; }
-  .panel.active { display: block; }
+/* Badges */
+.badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+.b-green { background: var(--green-dim); color: var(--green); }
+.b-amber { background: var(--amber-dim); color: var(--amber); }
+.b-red { background: var(--red-dim); color: var(--red); }
+.b-pink { background: var(--pink-dim); color: var(--pink); }
+.b-gold { background: var(--gold-dim); color: var(--gold); }
+.b-blue { background: var(--blue-dim); color: var(--blue); }
+.b-gray { background: rgba(255,255,255,0.06); color: var(--text-2); }
 
-  /* ── Table ── */
-  .table-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 1rem;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  thead { background: var(--surface-2); }
-  th {
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-muted);
-    padding: 10px 14px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-  td {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-  tr:last-child td { border-bottom: none; }
-  tr:hover td { background: rgba(255,255,255,0.02); }
-  tr.needs-attention td { background: rgba(255,82,82,0.04); }
+/* Margin bar */
+.mbar { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.06); margin-top: 4px; overflow: hidden; }
+.mfill { height: 100%; border-radius: 2px; }
 
-  /* ── Badges ── */
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-  .badge-green { background: var(--green-dim); color: var(--green); }
-  .badge-amber { background: var(--amber-dim); color: var(--amber); }
-  .badge-red { background: var(--red-dim); color: var(--red); }
-  .badge-pink { background: var(--pink-dim); color: var(--pink); }
-  .badge-blue { background: var(--blue-dim); color: var(--blue); }
-  .badge-gold { background: var(--gold-dim); color: var(--gold); }
-  .badge-gray { background: rgba(255,255,255,0.06); color: var(--text-secondary); }
+/* Thumb */
+.thumb { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; vertical-align: middle; margin-right: 8px; border: 1px solid var(--border); }
 
-  /* ── Margin bar ── */
-  .margin-bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.06); margin-top: 4px; overflow: hidden; }
-  .margin-fill { height: 100%; border-radius: 2px; }
+/* Series */
+.s-vip { color: var(--pink); font-size: 11px; font-weight: 600; }
+.s-fs { color: var(--gold); font-size: 11px; font-weight: 600; }
+.s-other { color: var(--text-3); font-size: 11px; }
 
-  /* ── Product thumb ── */
-  .thumb { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; vertical-align: middle; margin-right: 8px; border: 1px solid var(--border); }
+/* Rec */
+.rec-ok { color: var(--text-3); font-size: 12px; }
+.rec-up { color: var(--green); font-size: 12px; font-weight: 500; }
+.rec-fix { color: var(--red); font-size: 12px; font-weight: 500; }
 
-  /* ── Series pill ── */
-  .series-vip { color: var(--pink); font-size: 11px; font-weight: 600; }
-  .series-fs { color: var(--gold); font-size: 11px; font-weight: 600; }
-  .series-other { color: var(--text-muted); font-size: 11px; }
+/* Forms */
+.form-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+input, select { font-family: 'Inter', sans-serif; font-size: 13px; padding: 7px 10px; background: var(--surface-3); border: 1px solid var(--border-strong); border-radius: var(--r-sm); color: var(--text); outline: none; transition: border-color 0.15s; }
+input:focus, select:focus { border-color: var(--pink); }
+input::placeholder { color: var(--text-3); }
+select option { background: var(--surface-2); }
+.btn { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; padding: 7px 16px; background: var(--pink); color: #0f0f0f; border: none; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; transition: opacity 0.15s; }
+.btn:hover { opacity: 0.85; }
+.del { background: none; border: none; color: var(--text-3); cursor: pointer; padding: 2px 6px; border-radius: 4px; font-size: 13px; transition: color 0.15s; }
+.del:hover { color: var(--red); }
 
-  /* ── Rec price ── */
-  .rec-ok { color: var(--text-muted); font-size: 12px; }
-  .rec-up { color: var(--green); font-size: 12px; font-weight: 500; }
-  .rec-fix { color: var(--red); font-size: 12px; font-weight: 500; }
+/* Summary bar */
+.sum-bar { padding: 9px 14px; font-size: 12px; color: var(--text-2); border-top: 1px solid var(--border); background: var(--surface-2); display: flex; gap: 20px; flex-wrap: wrap; }
+.sum-bar strong { color: var(--text); }
 
-  /* ── Form elements ── */
-  .form-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 1rem 1.25rem;
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-  }
-  input, select {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    padding: 7px 10px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  input:focus, select:focus { border-color: var(--pink); }
-  input::placeholder { color: var(--text-muted); }
-  select option { background: var(--surface-2); }
+/* Section head */
+.sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px; }
+.sec-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-3); }
 
-  .btn {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 7px 16px;
-    background: var(--pink);
-    color: #0f0f0f;
-    border: none;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: opacity 0.15s;
-    white-space: nowrap;
-  }
-  .btn:hover { opacity: 0.85; }
-  .btn-ghost {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-strong);
-  }
-  .btn-ghost:hover { background: var(--surface-2); color: var(--text); opacity: 1; }
+/* Empty */
+.empty { text-align: center; padding: 2.5rem; color: var(--text-3); font-size: 13px; }
 
-  .del-btn {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    font-size: 14px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    transition: color 0.15s;
-  }
-  .del-btn:hover { color: var(--red); }
+/* Toast */
+.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--surface-3); border: 1px solid var(--border-strong); border-radius: var(--r); padding: 12px 18px; font-size: 13px; color: var(--text); z-index: 999; opacity: 0; transform: translateY(8px); transition: all 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.ok { border-color: var(--green); }
+.toast.err { border-color: var(--red); }
 
-  /* ── Section header ── */
-  .section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-  }
+/* Update modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: none; align-items: center; justify-content: center; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r); padding: 1.5rem; max-width: 520px; width: 90%; }
+.modal h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.modal p { font-size: 13px; color: var(--text-2); margin-bottom: 1rem; line-height: 1.6; }
+.modal ol { font-size: 13px; color: var(--text-2); padding-left: 1.25rem; margin-bottom: 1rem; line-height: 2; }
+.modal ol li code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 12px; color: var(--text); font-family: monospace; }
+.modal-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1rem; }
+.btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border-strong); border-radius: var(--r-sm); padding: 7px 16px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+.btn-ghost:hover { color: var(--text); border-color: var(--pink); }
 
-  /* ── Legend ── */
-  .legend {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    color: var(--text-muted);
-  }
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: 1rem 2rem; font-size: 11px; color: var(--text-3); display: flex; justify-content: space-between; margin-top: 2.5rem; }
 
-  /* ── Empty state ── */
-  .empty {
-    text-align: center;
-    padding: 2.5rem;
-    color: var(--text-muted);
-    font-size: 13px;
-  }
-
-  /* ── Summary bar ── */
-  .summary-bar {
-    padding: 10px 14px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border);
-    background: var(--surface-2);
-    display: flex;
-    gap: 20px;
-  }
-  .summary-bar strong { color: var(--text); }
-
-  /* ── Footer ── */
-  .footer {
-    border-top: 1px solid var(--border);
-    padding: 1.25rem 2rem;
-    font-size: 11px;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: space-between;
-    margin-top: 3rem;
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .main { padding: 1rem; }
-    .header { padding: 0 1rem; }
-  }
-  @media (max-width: 600px) {
-    .kpi-grid { grid-template-columns: 1fr 1fr; }
-    .tabs { overflow-x: auto; }
-    .form-row { flex-direction: column; align-items: stretch; }
-    .form-row input, .form-row select { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Responsive */
+@media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .main { padding: 1rem; } .header { padding: 0 1rem; } .form-bar { flex-direction: column; align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
+<div class="toast" id="toast"></div>
+
+<!-- Update instructions modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>How to update product data</h3>
+    <p>Since this dashboard runs as a static file, product prices sync manually. Here's how to refresh your data:</p>
+    <ol>
+      <li>Open your <strong>Shopify admin</strong> → Products</li>
+      <li>Update any prices there as needed</li>
+      <li>Edit this HTML file — find the <code>const PRODUCTS</code> array near the bottom</li>
+      <li>Update the <code>price</code> field for any changed products</li>
+      <li>Save and re-upload to GitHub</li>
+    </ol>
+    <p>Orders and expenses you log here are saved automatically in your browser and will persist between visits.</p>
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeModal()">Got it</button>
+    </div>
+  </div>
+</div>
+
 <header class="header">
   <div class="logo">
-    <div class="logo-paw">🐾</div>
+    <div class="logo-mark">🐾</div>
     The Dog Meme Collective
   </div>
-  <div class="header-meta">
-    <span><span class="status-dot"></span>Shopify connected</span>
-    <span id="last-updated">Updated today</span>
+  <div class="header-right">
+    <div class="sync-badge"><span class="sync-dot"></span> <span id="sync-label">Data current</span></div>
+    <button class="btn-sync" onclick="openModal()">How to update data ↗</button>
   </div>
 </header>
 
 <main class="main">
 
-  <!-- KPI Row -->
   <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">Active products</div>
-      <div class="kpi-value kpi-pink" id="kpi-products">20</div>
-      <div class="kpi-sub">Shopify · all published</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Orders logged</div>
-      <div class="kpi-value kpi-gold" id="kpi-orders">0</div>
-      <div class="kpi-sub">1 Etsy order — log below</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Needs repricing</div>
-      <div class="kpi-value kpi-red" id="kpi-reprice">0</div>
-      <div class="kpi-sub">margin under 30%</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Monthly expenses</div>
-      <div class="kpi-value kpi-green" id="kpi-exp">$0</div>
-      <div class="kpi-sub">log in expenses tab</div>
-    </div>
+    <div class="kpi"><div class="kpi-label">Active products</div><div class="kpi-value c-pink" id="k-products">20</div><div class="kpi-sub">Shopify + Etsy</div></div>
+    <div class="kpi"><div class="kpi-label">Total orders</div><div class="kpi-value c-gold" id="k-orders">0</div><div class="kpi-sub">all channels</div></div>
+    <div class="kpi"><div class="kpi-label">Total revenue</div><div class="kpi-value c-green" id="k-revenue">$0</div><div class="kpi-sub">logged sales</div></div>
+    <div class="kpi"><div class="kpi-label">Total profit</div><div class="kpi-value c-blue" id="k-profit">$0</div><div class="kpi-sub">after all fees</div></div>
+    <div class="kpi"><div class="kpi-label">Monthly expenses</div><div class="kpi-value c-red" id="k-expenses">$0</div><div class="kpi-sub">active subscriptions</div></div>
   </div>
 
-  <!-- Tabs -->
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('products', this)">Products & margins</button>
-    <button class="tab" onclick="switchTab('orders', this)">Orders</button>
-    <button class="tab" onclick="switchTab('expenses', this)">Expenses</button>
+    <button class="tab active" onclick="switchTab('products',this)">Products & margins</button>
+    <button class="tab" onclick="switchTab('orders',this)">Orders</button>
+    <button class="tab" onclick="switchTab('social',this)">Social posts</button>
+    <button class="tab" onclick="switchTab('expenses',this)">Expenses</button>
+    <button class="tab" onclick="switchTab('designs',this)">Designs</button>
   </div>
 
-  <!-- Products Panel -->
+  <!-- PRODUCTS -->
   <div id="tab-products" class="panel active">
-    <div class="section-head">
+    <div class="sec-head">
       <div class="legend">
-        <div class="legend-item"><span class="badge badge-green">40%+</span> Healthy</div>
-        <div class="legend-item"><span class="badge badge-amber">25–40%</span> Acceptable</div>
-        <div class="legend-item"><span class="badge badge-red">Under 25%</span> Needs fix</div>
+        <div class="leg-item"><span class="badge b-green">40%+</span> Healthy</div>
+        <div class="leg-item"><span class="badge b-amber">25–40%</span> Acceptable</div>
+        <div class="leg-item"><span class="badge b-red">Under 25%</span> Needs fix</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <label style="font-size:12px;color:var(--text-muted)">Channel:</label>
+        <label style="font-size:12px;color:var(--text-3)">Channel:</label>
         <select id="channel-filter" onchange="renderProducts()" style="font-size:12px;padding:5px 8px;">
           <option value="etsy">Etsy</option>
           <option value="shopify">Shopify</option>
@@ -423,98 +211,139 @@
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th style="width:32%">Product</th>
-            <th style="width:8%">Series</th>
-            <th style="width:8%">Price</th>
-            <th style="width:8%">Base cost</th>
-            <th style="width:9%">Ship est.</th>
-            <th style="width:9%">Profit</th>
-            <th style="width:9%">Margin</th>
-            <th style="width:17%">Recommended price</th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th style="width:30%">Product</th>
+          <th style="width:7%">Series</th>
+          <th style="width:8%">Price</th>
+          <th style="width:8%">Base cost</th>
+          <th style="width:8%">Shipping</th>
+          <th style="width:9%">Profit</th>
+          <th style="width:9%">Margin</th>
+          <th style="width:21%">Recommended price</th>
+        </tr></thead>
         <tbody id="product-tbody"></tbody>
       </table>
     </div>
-    <p style="font-size:11px;color:var(--text-muted)">Base costs use Gildan standard rates. Update with actual Printify costs for precise margins. Etsy fees: 6.5% txn + 3% payment + $0.20 listing.</p>
+    <p style="font-size:11px;color:var(--text-3)">Base costs use Gildan standard rates — update the PRODUCTS array in the HTML to reflect your actual Printify costs. Etsy fees: 6.5% transaction + 3% payment processing + $0.20 listing fee per sale.</p>
   </div>
 
-  <!-- Orders Panel -->
+  <!-- ORDERS -->
   <div id="tab-orders" class="panel">
     <div class="table-wrap">
-      <div class="form-row">
+      <div class="form-bar">
         <select id="o-product" style="flex:2;min-width:160px"><option value="">Select product</option></select>
-        <select id="o-channel" style="flex:1"><option value="etsy">Etsy</option><option value="shopify">Shopify</option></select>
-        <input type="text" id="o-date" placeholder="Date (e.g. Jun 25)" style="flex:1" />
-        <input type="number" id="o-qty" value="1" style="width:64px" />
+        <select id="o-channel"><option value="etsy">Etsy</option><option value="shopify">Shopify</option></select>
+        <input type="text" id="o-date" placeholder="Date (e.g. Jun 25)" style="flex:1;min-width:100px" />
+        <input type="number" id="o-qty" value="1" style="width:60px" min="1" />
         <button class="btn" onclick="addOrder()">+ Log sale</button>
       </div>
       <table>
-        <thead>
-          <tr>
-            <th style="width:32%">Product</th>
-            <th style="width:12%">Channel</th>
-            <th style="width:10%">Date</th>
-            <th style="width:7%">Qty</th>
-            <th style="width:10%">Revenue</th>
-            <th style="width:10%">Cost</th>
-            <th style="width:12%">Profit</th>
-            <th style="width:7%"></th>
-          </tr>
-        </thead>
-        <tbody id="order-tbody">
-          <tr><td colspan="8" class="empty">No orders logged yet — add your first Etsy sale above</td></tr>
-        </tbody>
+        <thead><tr>
+          <th style="width:30%">Product</th>
+          <th style="width:12%">Channel</th>
+          <th style="width:10%">Date</th>
+          <th style="width:7%">Qty</th>
+          <th style="width:10%">Revenue</th>
+          <th style="width:10%">Cost</th>
+          <th style="width:13%">Profit</th>
+          <th style="width:8%"></th>
+        </tr></thead>
+        <tbody id="order-tbody"><tr><td colspan="8" class="empty">No orders logged yet — your 1 Etsy order can be added above</td></tr></tbody>
       </table>
-      <div id="order-summary" style="display:none" class="summary-bar">
-        <span>Total revenue: <strong id="sum-rev">$0</strong></span>
-        <span>Total cost: <strong id="sum-cost">$0</strong></span>
-        <span>Total profit: <strong id="sum-profit" style="color:var(--green)">$0</strong></span>
+      <div id="order-sum" class="sum-bar" style="display:none">
+        <span>Revenue: <strong id="s-rev">$0</strong></span>
+        <span>Cost: <strong id="s-cost">$0</strong></span>
+        <span>Profit: <strong id="s-profit" style="color:var(--green)">$0</strong></span>
+        <span>Units sold: <strong id="s-units">0</strong></span>
       </div>
     </div>
   </div>
 
-  <!-- Expenses Panel -->
+  <!-- SOCIAL -->
+  <div id="tab-social" class="panel">
+    <div class="table-wrap">
+      <div class="form-bar">
+        <select id="sp-platform"><option value="">Platform</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Pinterest</option></select>
+        <select id="sp-type"><option value="">Content type</option><option>Design reveal</option><option>Meme</option><option>Behind the scenes</option><option>Product promo</option><option>Engagement</option></select>
+        <input type="text" id="sp-caption" placeholder="Caption / description" style="flex:2;min-width:140px" />
+        <input type="text" id="sp-date" placeholder="Date" style="min-width:90px" />
+        <input type="number" id="sp-likes" placeholder="Likes" style="width:70px" />
+        <input type="number" id="sp-shares" placeholder="Shares" style="width:70px" />
+        <button class="btn" onclick="addPost()">+ Log post</button>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:12%">Platform</th>
+          <th style="width:14%">Type</th>
+          <th style="width:32%">Caption</th>
+          <th style="width:10%">Date</th>
+          <th style="width:8%">Likes</th>
+          <th style="width:8%">Shares</th>
+          <th style="width:11%">Engagement</th>
+          <th style="width:5%"></th>
+        </tr></thead>
+        <tbody id="social-tbody"><tr><td colspan="8" class="empty">No posts logged yet — start tracking your content</td></tr></tbody>
+      </table>
+      <div id="social-sum" class="sum-bar" style="display:none">
+        <span>Posts: <strong id="ss-posts">0</strong></span>
+        <span>Total likes: <strong id="ss-likes">0</strong></span>
+        <span>Total shares: <strong id="ss-shares">0</strong></span>
+        <span>Avg. engagement: <strong id="ss-avg">0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPENSES -->
   <div id="tab-expenses" class="panel">
     <div class="table-wrap">
-      <div class="form-row">
-        <input type="text" id="e-name" placeholder="Service / tool (e.g. ChatGPT Plus)" style="flex:2" />
+      <div class="form-bar">
+        <input type="text" id="e-name" placeholder="Service (e.g. ChatGPT Plus)" style="flex:2;min-width:160px" />
         <input type="number" id="e-cost" placeholder="$/mo" style="width:80px" />
-        <select id="e-cat" style="flex:1">
-          <option value="">Category</option>
-          <option>Design</option>
-          <option>Mockups</option>
-          <option>Fulfillment</option>
-          <option>Storefront</option>
-          <option>Marketing</option>
-          <option>Other</option>
-        </select>
-        <select id="e-status">
-          <option value="Active">Active</option>
-          <option value="Paused">Paused</option>
-          <option value="Cancelled">Cancelled</option>
-        </select>
+        <select id="e-cat"><option value="">Category</option><option>Design</option><option>Mockups</option><option>Fulfillment</option><option>Storefront</option><option>Marketing</option><option>Other</option></select>
+        <select id="e-status"><option value="Active">Active</option><option value="Paused">Paused</option><option value="Cancelled">Cancelled</option></select>
         <button class="btn" onclick="addExpense()">+ Add</button>
       </div>
       <table>
-        <thead>
-          <tr>
-            <th style="width:38%">Service</th>
-            <th style="width:25%">Category</th>
-            <th style="width:20%">Monthly cost</th>
-            <th style="width:12%">Status</th>
-            <th style="width:5%"></th>
-          </tr>
-        </thead>
-        <tbody id="expense-tbody">
-          <tr><td colspan="5" class="empty">No expenses logged yet</td></tr>
-        </tbody>
+        <thead><tr>
+          <th style="width:38%">Service</th>
+          <th style="width:22%">Category</th>
+          <th style="width:18%">Monthly cost</th>
+          <th style="width:15%">Status</th>
+          <th style="width:7%"></th>
+        </tr></thead>
+        <tbody id="expense-tbody"><tr><td colspan="5" class="empty">No expenses logged yet</td></tr></tbody>
       </table>
-      <div id="exp-total" style="display:none" class="summary-bar">
-        Total monthly: <strong id="exp-total-val">$0</strong>
+      <div id="exp-sum" class="sum-bar" style="display:none">
+        <span>Monthly total: <strong id="es-total">$0</strong></span>
+        <span>Annual: <strong id="es-annual">$0</strong></span>
       </div>
+    </div>
+  </div>
+
+  <!-- DESIGNS -->
+  <div id="tab-designs" class="panel">
+    <div class="table-wrap">
+      <div class="form-bar">
+        <input type="text" id="d-name" placeholder="Design name" style="flex:2;min-width:140px" />
+        <input type="text" id="d-tool" placeholder="Created with" style="flex:1;min-width:100px" />
+        <input type="text" id="d-series" placeholder="Series" style="width:100px" />
+        <input type="text" id="d-date" placeholder="Date" style="width:90px" />
+        <select id="d-status"><option value="In progress">In progress</option><option value="Ready to upload">Ready to upload</option><option value="In Printify">In Printify</option><option value="Published">Published</option><option value="Needs revision">Needs revision</option></select>
+        <input type="text" id="d-drive" placeholder="Google Drive link" style="flex:1;min-width:120px" />
+        <button class="btn" onclick="addDesign()">+ Add</button>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:22%">Design name</th>
+          <th style="width:14%">Tool</th>
+          <th style="width:12%">Series</th>
+          <th style="width:10%">Date</th>
+          <th style="width:14%">Status</th>
+          <th style="width:23%">Drive link</th>
+          <th style="width:5%"></th>
+        </tr></thead>
+        <tbody id="design-tbody"><tr><td colspan="7" class="empty">No designs logged yet</td></tr></tbody>
+      </table>
     </div>
   </div>
 
@@ -526,101 +355,53 @@
 </footer>
 
 <script>
-const products = [
-  {id:'p1',  title:'VIP Frenchie Treat Club T-Shirt',         series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/crewneck-tee-mockup-of-a-woman-making-peace-signs-with-her-hands-m37293.png?v=1782331818'},
-  {id:'p2',  title:'VIP Treat Club Dogs T-shirt',             series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/13e66ed2-il_fullxfull.8174856850_r15q.jpg?v=1782333043'},
-  {id:'p3',  title:'VIP Treat Club Sticker',                  series:'VIP', price:3.99,  base:2.50,  ship:3.00, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/68ffee9e-il_fullxfull.8222794489_dzj5.jpg?v=1782333044'},
-  {id:'p4',  title:'VIP Treat Club Tote Bag',                 series:'VIP', price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/b5afc252-il_fullxfull.8174856246_6sce.jpg?v=1782333043'},
-  {id:'p5',  title:'VIP Treat Club Frenchie Sweatshirt',      series:'VIP', price:39.99, base:18.00, ship:5.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/e0a92c62-il_fullxfull.8222791759_3muf.jpg?v=1782333043'},
-  {id:'p6',  title:'Frenchie Judgement T-Shirt',              series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/1e1332c6-il_fullxfull.8174450364_l1d0.jpg?v=1782333045'},
-  {id:'p7',  title:'Frenchie Summer Sticker',                 series:'VIP', price:5.99,  base:2.50,  ship:3.00, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/92daecc3-il_fullxfull.8172323818_bk43.jpg?v=1782333043'},
-  {id:'p8',  title:'Full Send Bear Motocross Tee',            series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/a0728aed-il_fullxfull.8172356654_rbzy.jpg?v=1782333043'},
-  {id:'p9',  title:'Full Send Born to Cause Chaos Tee',       series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/f55dcde4-il_fullxfull.8220287383_6irx.jpg?v=1782333043'},
-  {id:'p10', title:'Full Send Zero Regrets Racer Tee',        series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/a7064f9e-il_fullxfull.8172315620_kaaf.jpg?v=1782333043'},
-  {id:'p11', title:"Full Send, Zero Regrets Racing Tee",      series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/a18d29be-il_fullxfull.8220279545_mzlh.jpg?v=1782333043'},
-  {id:'p12', title:'Full Send Zero Regrets Motorcycle Tee',   series:'FS',  price:18.81, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/64050277-il_fullxfull.8220245241_hl2e.jpg?v=1782333043'},
-  {id:'p13', title:'Full Send Dirt Bike Dog Sweatshirt',      series:'FS',  price:39.99, base:18.00, ship:5.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/60819fe1-il_fullxfull.8220287049_t00y.jpg?v=1782333043'},
-  {id:'p14', title:'Full Send Zero Regrets Crewneck',         series:'FS',  price:39.99, base:18.00, ship:5.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/f7318c14-il_fullxfull.8220244833_lerw.jpg?v=1782333043'},
-  {id:'p15', title:'Full Send Motocross Rider Tote Bag',      series:'FS',  price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/ac6640ab-il_fullxfull.8172356900_m7or.jpg?v=1782333043'},
-  {id:'p16', title:'Full Send Motorcycle Rider Tote Bag',     series:'FS',  price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/d5b87510-il_fullxfull.8220244585_e0jo.jpg?v=1782333043'},
-  {id:'p17', title:'Full Send Zero Regrets Dog Sticker',      series:'FS',  price:3.99,  base:2.50,  ship:3.00, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/b52b6ce0-il_fullxfull.8220244283_aofd.jpg?v=1782333043'},
-  {id:'p18', title:'Cotton Canvas Tote Bag',                  series:'—',   price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/ed3431f6-il_fullxfull.8219398783_24x9_e1e695b5-2bb3-47fa-8883-b1df93c07c25.jpg?v=1782333043'},
-  {id:'p19', title:'Unisex Garment-Dyed T-shirt',             series:'—',   price:24.99, base:9.50,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/e99a27d2-il_fullxfull.8219397757_svc3.jpg?v=1782333043'},
-  {id:'p20', title:'Monday: A Documentary Frenchie Tee',      series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/1e1332c6-il_fullxfull.8174450364_l1d0.jpg?v=1782333045'},
+const STORE = 'dmc_v1';
+const PRODUCTS = [
+  {id:'p1',  title:'VIP Frenchie Treat Club T-Shirt',       series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/crewneck-tee-mockup-of-a-woman-making-peace-signs-with-her-hands-m37293.png?v=1782331818'},
+  {id:'p2',  title:'VIP Treat Club Dogs T-shirt',           series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/13e66ed2-il_fullxfull.8174856850_r15q.jpg?v=1782333043'},
+  {id:'p3',  title:'VIP Treat Club Sticker',                series:'VIP', price:3.99,  base:2.50,  ship:3.00, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/68ffee9e-il_fullxfull.8222794489_dzj5.jpg?v=1782333044'},
+  {id:'p4',  title:'VIP Treat Club Tote Bag',               series:'VIP', price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/b5afc252-il_fullxfull.8174856246_6sce.jpg?v=1782333043'},
+  {id:'p5',  title:'VIP Treat Club Frenchie Sweatshirt',    series:'VIP', price:39.99, base:18.00, ship:5.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/e0a92c62-il_fullxfull.8222791759_3muf.jpg?v=1782333043'},
+  {id:'p6',  title:'Frenchie Judgement T-Shirt',            series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/1e1332c6-il_fullxfull.8174450364_l1d0.jpg?v=1782333045'},
+  {id:'p7',  title:'Frenchie Summer Sticker',               series:'VIP', price:5.99,  base:2.50,  ship:3.00, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/92daecc3-il_fullxfull.8172323818_bk43.jpg?v=1782333043'},
+  {id:'p8',  title:'Monday: A Documentary Frenchie Tee',    series:'VIP', price:27.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/1e1332c6-il_fullxfull.8174450364_l1d0.jpg?v=1782333045'},
+  {id:'p9',  title:'Full Send Bear Motocross Tee',          series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/a0728aed-il_fullxfull.8172356654_rbzy.jpg?v=1782333043'},
+  {id:'p10', title:'Full Send Born to Cause Chaos Tee',     series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/f55dcde4-il_fullxfull.8220287383_6irx.jpg?v=1782333043'},
+  {id:'p11', title:'Full Send Zero Regrets Racer Tee',      series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/a7064f9e-il_fullxfull.8172315620_kaaf.jpg?v=1782333043'},
+  {id:'p12', title:"Full Send, Zero Regrets Racing Tee",    series:'FS',  price:24.99, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/a18d29be-il_fullxfull.8220279545_mzlh.jpg?v=1782333043'},
+  {id:'p13', title:'Full Send Zero Regrets Motorcycle Tee', series:'FS',  price:18.81, base:7.95,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/64050277-il_fullxfull.8220245241_hl2e.jpg?v=1782333043'},
+  {id:'p14', title:'Full Send Dirt Bike Dog Sweatshirt',    series:'FS',  price:39.99, base:18.00, ship:5.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/60819fe1-il_fullxfull.8220287049_t00y.jpg?v=1782333043'},
+  {id:'p15', title:'Full Send Zero Regrets Crewneck',       series:'FS',  price:39.99, base:18.00, ship:5.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/f7318c14-il_fullxfull.8220244833_lerw.jpg?v=1782333043'},
+  {id:'p16', title:'Full Send Motocross Rider Tote Bag',    series:'FS',  price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/ac6640ab-il_fullxfull.8172356900_m7or.jpg?v=1782333043'},
+  {id:'p17', title:'Full Send Motorcycle Rider Tote Bag',   series:'FS',  price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/d5b87510-il_fullxfull.8220244585_e0jo.jpg?v=1782333043'},
+  {id:'p18', title:'Full Send Zero Regrets Dog Sticker',    series:'FS',  price:3.99,  base:2.50,  ship:3.00, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/b52b6ce0-il_fullxfull.8220244283_aofd.jpg?v=1782333043'},
+  {id:'p19', title:'Cotton Canvas Tote Bag',                series:'—',   price:21.99, base:8.50,  ship:4.50, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/ed3431f6-il_fullxfull.8219398783_24x9_e1e695b5-2bb3-47fa-8883-b1df93c07c25.jpg?v=1782333043'},
+  {id:'p20', title:'Unisex Garment-Dyed T-shirt',           series:'—',   price:24.99, base:9.50,  ship:4.99, img:'https://cdn.shopify.com/s/files/1/0805/2408/3257/files/e99a27d2-il_fullxfull.8219397757_svc3.jpg?v=1782333043'},
 ];
 
-let orders = [], expenses = [];
+// ── State ──
+function load(key, def) { try { return JSON.parse(localStorage.getItem(STORE + '_' + key)) || def; } catch { return def; } }
+function save(key, val) { localStorage.setItem(STORE + '_' + key, JSON.stringify(val)); }
 
-function calcMargin(p, channel) {
-  const rev = p.price;
-  const txn = channel === 'etsy' ? rev * 0.065 : rev * 0.05;
-  const pay = rev * 0.03;
-  const listing = channel === 'etsy' ? 0.20 : 0;
-  const totalCost = p.base + p.ship + txn + pay + listing;
-  const profit = rev - totalCost;
-  return { profit, margin: (profit / rev) * 100, totalCost };
+let orders  = load('orders',  []);
+let expenses= load('expenses',[]);
+let posts   = load('posts',   []);
+let designs = load('designs', []);
+
+// ── Toast ──
+function toast(msg, type='ok') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 2400);
 }
 
-function recPrice(p, channel) {
-  const target = 0.40;
-  const fees = channel === 'etsy' ? 0.095 : 0.08;
-  const listing = channel === 'etsy' ? 0.20 : 0;
-  const fixed = p.base + p.ship + listing;
-  return Math.ceil((fixed / (1 - fees - target)) * 4) / 4;
-}
+// ── Modal ──
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
 
-function marginBadge(m) {
-  if (m >= 40) return `<span class="badge badge-green">${m.toFixed(0)}%</span>`;
-  if (m >= 25) return `<span class="badge badge-amber">${m.toFixed(0)}%</span>`;
-  return `<span class="badge badge-red">${m.toFixed(0)}%</span>`;
-}
-
-function seriesLabel(s) {
-  if (s === 'VIP') return `<span class="series-vip">VIP</span>`;
-  if (s === 'FS') return `<span class="series-fs">FS</span>`;
-  return `<span class="series-other">—</span>`;
-}
-
-function renderProducts() {
-  const channel = document.getElementById('channel-filter').value;
-  const tb = document.getElementById('product-tbody');
-  let reprice = 0;
-
-  tb.innerHTML = products.map(p => {
-    const { profit, margin } = calcMargin(p, channel);
-    const rec = recPrice(p, channel);
-    const diff = rec - p.price;
-    const barColor = margin >= 40 ? '#3dcc7e' : margin >= 25 ? '#ffab40' : '#ff5252';
-    const needsFix = margin < 30;
-    if (needsFix) reprice++;
-
-    let recHtml;
-    if (margin >= 40) {
-      recHtml = `<span class="rec-ok">✓ Good at $${p.price.toFixed(2)}</span>`;
-    } else if (diff <= 1.5) {
-      recHtml = `<span class="rec-up">Try $${rec.toFixed(2)}</span>`;
-    } else {
-      recHtml = `<span class="rec-fix">↑ $${rec.toFixed(2)} <span style="font-weight:400;color:var(--text-muted)">(+$${diff.toFixed(2)})</span></span>`;
-    }
-
-    return `<tr class="${needsFix ? 'needs-attention' : ''}">
-      <td><img src="${p.img}" class="thumb" alt="" onerror="this.style.display='none'">${p.title}</td>
-      <td>${seriesLabel(p.series)}</td>
-      <td>$${p.price.toFixed(2)}</td>
-      <td>$${p.base.toFixed(2)}</td>
-      <td>$${p.ship.toFixed(2)}</td>
-      <td style="color:${profit > 0 ? 'var(--green)' : 'var(--red)'}">$${profit.toFixed(2)}</td>
-      <td>${marginBadge(margin)}<div class="margin-bar"><div class="margin-fill" style="width:${Math.max(0,Math.min(100,margin)).toFixed(0)}%;background:${barColor}"></div></div></td>
-      <td>${recHtml}</td>
-    </tr>`;
-  }).join('');
-
-  document.getElementById('kpi-reprice').textContent = reprice;
-
-  const sel = document.getElementById('o-product');
-  sel.innerHTML = '<option value="">Select product</option>' + products.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
-}
-
+// ── Tabs ──
 function switchTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -628,88 +409,217 @@ function switchTab(name, btn) {
   btn.classList.add('active');
 }
 
+// ── Margin calc ──
+function calc(p, ch) {
+  const txn = ch === 'etsy' ? p.price * 0.065 : p.price * 0.05;
+  const pay = p.price * 0.03;
+  const lst = ch === 'etsy' ? 0.20 : 0;
+  const cost = p.base + p.ship + txn + pay + lst;
+  const profit = p.price - cost;
+  return { profit, margin: (profit / p.price) * 100, cost };
+}
+
+function recPrice(p, ch) {
+  const fees = ch === 'etsy' ? 0.095 : 0.08;
+  const lst  = ch === 'etsy' ? 0.20  : 0;
+  return Math.ceil(((p.base + p.ship + lst) / (1 - fees - 0.40)) * 4) / 4;
+}
+
+// ── Products ──
+function renderProducts() {
+  const ch = document.getElementById('channel-filter').value;
+  const tb = document.getElementById('product-tbody');
+  let reprice = 0;
+  tb.innerHTML = PRODUCTS.map(p => {
+    const { profit, margin } = calc(p, ch);
+    const rec = recPrice(p, ch);
+    const diff = rec - p.price;
+    const bad = margin < 30;
+    if (bad) reprice++;
+    const barCol = margin >= 40 ? '#3dcc7e' : margin >= 25 ? '#ffab40' : '#ff5252';
+    const mBadge = margin >= 40 ? `<span class="badge b-green">${margin.toFixed(0)}%</span>`
+                 : margin >= 25 ? `<span class="badge b-amber">${margin.toFixed(0)}%</span>`
+                 :                `<span class="badge b-red">${margin.toFixed(0)}%</span>`;
+    const sBadge = p.series === 'VIP' ? `<span class="s-vip">VIP</span>`
+                 : p.series === 'FS'  ? `<span class="s-fs">FS</span>`
+                 :                      `<span class="s-other">—</span>`;
+    const recHtml = margin >= 40
+      ? `<span class="rec-ok">✓ Good at $${p.price.toFixed(2)}</span>`
+      : diff <= 1.5
+        ? `<span class="rec-up">↑ Try $${rec.toFixed(2)}</span>`
+        : `<span class="rec-fix">↑ $${rec.toFixed(2)} <span style="font-weight:400;color:var(--text-3)">(+$${diff.toFixed(2)})</span></span>`;
+    return `<tr class="${bad ? 'flagged' : ''}">
+      <td><img src="${p.img}" class="thumb" alt="" onerror="this.style.display='none'">${p.title}</td>
+      <td>${sBadge}</td><td>$${p.price.toFixed(2)}</td><td>$${p.base.toFixed(2)}</td><td>$${p.ship.toFixed(2)}</td>
+      <td style="color:${profit>0?'var(--green)':'var(--red)'}">$${profit.toFixed(2)}</td>
+      <td>${mBadge}<div class="mbar"><div class="mfill" style="width:${Math.max(0,Math.min(100,margin)).toFixed(0)}%;background:${barCol}"></div></div></td>
+      <td>${recHtml}</td>
+    </tr>`;
+  }).join('');
+  // populate order select
+  const sel = document.getElementById('o-product');
+  sel.innerHTML = '<option value="">Select product</option>' + PRODUCTS.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+  updateKPIs();
+}
+
+// ── Orders ──
 function addOrder() {
   const pid = document.getElementById('o-product').value;
-  if (!pid) return;
-  const p = products.find(x => x.id === pid);
-  const channel = document.getElementById('o-channel').value;
+  if (!pid) return toast('Please select a product', 'err');
+  const p = PRODUCTS.find(x => x.id === pid);
+  const ch = document.getElementById('o-channel').value;
   const qty = parseInt(document.getElementById('o-qty').value) || 1;
-  const date = document.getElementById('o-date').value || '—';
-  const { profit } = calcMargin(p, channel);
-  orders.push({ title: p.title, channel, date, qty, revenue: p.price * qty, cost: (p.base + p.ship) * qty, profit: profit * qty });
+  const date = document.getElementById('o-date').value || new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const { profit, cost } = calc(p, ch);
+  orders.push({ id: Date.now(), title: p.title, ch, date, qty, rev: +(p.price * qty).toFixed(2), cost: +(cost * qty).toFixed(2), profit: +(profit * qty).toFixed(2) });
+  save('orders', orders);
   document.getElementById('o-qty').value = '1';
   document.getElementById('o-date').value = '';
   renderOrders();
+  toast('Sale logged ✓');
 }
 
-function deleteOrder(i) { orders.splice(i, 1); renderOrders(); }
+function delOrder(id) { orders = orders.filter(o => o.id !== id); save('orders', orders); renderOrders(); }
 
 function renderOrders() {
   const tb = document.getElementById('order-tbody');
-  if (!orders.length) {
-    tb.innerHTML = '<tr><td colspan="8" class="empty">No orders logged yet — add your first sale above</td></tr>';
-    document.getElementById('order-summary').style.display = 'none';
-    document.getElementById('kpi-orders').textContent = '0';
-    return;
-  }
-  tb.innerHTML = orders.map((o, i) => `<tr>
+  if (!orders.length) { tb.innerHTML = '<tr><td colspan="8" class="empty">No orders logged yet — add your first sale above</td></tr>'; document.getElementById('order-sum').style.display = 'none'; updateKPIs(); return; }
+  tb.innerHTML = orders.map(o => `<tr>
     <td>${o.title}</td>
-    <td><span class="badge ${o.channel === 'etsy' ? 'badge-gold' : 'badge-green'}">${o.channel}</span></td>
-    <td>${o.date}</td>
-    <td>${o.qty}</td>
-    <td>$${o.revenue.toFixed(2)}</td>
-    <td>$${o.cost.toFixed(2)}</td>
+    <td><span class="badge ${o.ch==='etsy'?'b-gold':'b-green'}">${o.ch}</span></td>
+    <td>${o.date}</td><td>${o.qty}</td>
+    <td>$${o.rev.toFixed(2)}</td><td>$${o.cost.toFixed(2)}</td>
     <td style="color:var(--green)">$${o.profit.toFixed(2)}</td>
-    <td><button class="del-btn" onclick="deleteOrder(${i})">✕</button></td>
+    <td><button class="del" onclick="delOrder(${o.id})">✕</button></td>
   </tr>`).join('');
-  const totRev = orders.reduce((s,o) => s + o.revenue, 0);
-  const totCost = orders.reduce((s,o) => s + o.cost, 0);
-  const totProfit = orders.reduce((s,o) => s + o.profit, 0);
-  const totQty = orders.reduce((s,o) => s + o.qty, 0);
-  document.getElementById('order-summary').style.display = 'flex';
-  document.getElementById('sum-rev').textContent = '$' + totRev.toFixed(2);
-  document.getElementById('sum-cost').textContent = '$' + totCost.toFixed(2);
-  document.getElementById('sum-profit').textContent = '$' + totProfit.toFixed(2);
-  document.getElementById('kpi-orders').textContent = totQty;
+  const tRev = orders.reduce((s,o) => s+o.rev, 0);
+  const tCost = orders.reduce((s,o) => s+o.cost, 0);
+  const tProfit = orders.reduce((s,o) => s+o.profit, 0);
+  const tUnits = orders.reduce((s,o) => s+o.qty, 0);
+  document.getElementById('order-sum').style.display = 'flex';
+  document.getElementById('s-rev').textContent    = '$'+tRev.toFixed(2);
+  document.getElementById('s-cost').textContent   = '$'+tCost.toFixed(2);
+  document.getElementById('s-profit').textContent = '$'+tProfit.toFixed(2);
+  document.getElementById('s-units').textContent  = tUnits;
+  updateKPIs();
 }
 
+// ── Social ──
+function addPost() {
+  const platform = document.getElementById('sp-platform').value;
+  if (!platform) return toast('Please select a platform', 'err');
+  posts.push({ id: Date.now(), platform, type: document.getElementById('sp-type').value, caption: document.getElementById('sp-caption').value, date: document.getElementById('sp-date').value || new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}), likes: parseInt(document.getElementById('sp-likes').value)||0, shares: parseInt(document.getElementById('sp-shares').value)||0 });
+  save('posts', posts);
+  ['sp-caption','sp-date','sp-likes','sp-shares'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('sp-platform').value = '';
+  document.getElementById('sp-type').value = '';
+  renderPosts();
+  toast('Post logged ✓');
+}
+
+function delPost(id) { posts = posts.filter(p => p.id !== id); save('posts', posts); renderPosts(); }
+
+function renderPosts() {
+  const tb = document.getElementById('social-tbody');
+  if (!posts.length) { tb.innerHTML = '<tr><td colspan="8" class="empty">No posts logged yet</td></tr>'; document.getElementById('social-sum').style.display='none'; return; }
+  const pCol = {Facebook:'b-blue',Instagram:'b-pink',TikTok:'b-gray',Pinterest:'b-red'};
+  tb.innerHTML = posts.map(p => {
+    const eng = p.likes + p.shares;
+    return `<tr>
+      <td><span class="badge ${pCol[p.platform]||'b-gray'}">${p.platform}</span></td>
+      <td>${p.type||'—'}</td>
+      <td style="overflow:hidden;text-overflow:ellipsis">${p.caption||'—'}</td>
+      <td>${p.date}</td><td>${p.likes}</td><td>${p.shares}</td>
+      <td style="color:${eng>50?'var(--green)':eng>20?'var(--amber)':'var(--text-3)'}">${eng}</td>
+      <td><button class="del" onclick="delPost(${p.id})">✕</button></td>
+    </tr>`;
+  }).join('');
+  const tLikes  = posts.reduce((s,p) => s+p.likes, 0);
+  const tShares = posts.reduce((s,p) => s+p.shares, 0);
+  const avgEng  = posts.length ? Math.round((tLikes+tShares)/posts.length) : 0;
+  document.getElementById('social-sum').style.display='flex';
+  document.getElementById('ss-posts').textContent  = posts.length;
+  document.getElementById('ss-likes').textContent  = tLikes;
+  document.getElementById('ss-shares').textContent = tShares;
+  document.getElementById('ss-avg').textContent    = avgEng;
+}
+
+// ── Expenses ──
 function addExpense() {
   const name = document.getElementById('e-name').value.trim();
-  if (!name) return;
-  expenses.push({ name, cost: parseFloat(document.getElementById('e-cost').value) || 0, cat: document.getElementById('e-cat').value || '—', status: document.getElementById('e-status').value });
+  if (!name) return toast('Please enter a service name', 'err');
+  expenses.push({ id: Date.now(), name, cost: parseFloat(document.getElementById('e-cost').value)||0, cat: document.getElementById('e-cat').value||'—', status: document.getElementById('e-status').value });
+  save('expenses', expenses);
   document.getElementById('e-name').value = '';
   document.getElementById('e-cost').value = '';
   renderExpenses();
+  toast('Expense added ✓');
 }
 
-function deleteExpense(i) { expenses.splice(i, 1); renderExpenses(); }
+function delExpense(id) { expenses = expenses.filter(e => e.id !== id); save('expenses', expenses); renderExpenses(); }
 
 function renderExpenses() {
   const tb = document.getElementById('expense-tbody');
-  if (!expenses.length) {
-    tb.innerHTML = '<tr><td colspan="5" class="empty">No expenses logged yet</td></tr>';
-    document.getElementById('exp-total').style.display = 'none';
-    document.getElementById('kpi-exp').textContent = '$0';
-    return;
-  }
-  const sc = { Active: 'badge-green', Paused: 'badge-amber', Cancelled: 'badge-red' };
-  tb.innerHTML = expenses.map((e, i) => `<tr>
-    <td>${e.name}</td>
-    <td>${e.cat}</td>
-    <td>$${e.cost.toFixed(2)}</td>
-    <td><span class="badge ${sc[e.status] || 'badge-gray'}">${e.status}</span></td>
-    <td><button class="del-btn" onclick="deleteExpense(${i})">✕</button></td>
+  if (!expenses.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">No expenses logged yet</td></tr>'; document.getElementById('exp-sum').style.display='none'; updateKPIs(); return; }
+  const sc = { Active:'b-green', Paused:'b-amber', Cancelled:'b-red' };
+  tb.innerHTML = expenses.map(e => `<tr>
+    <td>${e.name}</td><td>${e.cat}</td><td>$${e.cost.toFixed(2)}</td>
+    <td><span class="badge ${sc[e.status]||'b-gray'}">${e.status}</span></td>
+    <td><button class="del" onclick="delExpense(${e.id})">✕</button></td>
   </tr>`).join('');
-  const total = expenses.filter(e => e.status !== 'Cancelled').reduce((s, e) => s + e.cost, 0);
-  document.getElementById('exp-total').style.display = 'flex';
-  document.getElementById('exp-total-val').textContent = '$' + total.toFixed(2);
-  document.getElementById('kpi-exp').textContent = '$' + total.toFixed(2);
+  const total = expenses.filter(e => e.status !== 'Cancelled').reduce((s,e) => s+e.cost, 0);
+  document.getElementById('exp-sum').style.display='flex';
+  document.getElementById('es-total').textContent  = '$'+total.toFixed(2);
+  document.getElementById('es-annual').textContent = '$'+(total*12).toFixed(2);
+  updateKPIs();
 }
 
-document.getElementById('footer-date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-document.getElementById('last-updated').textContent = 'Updated ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+// ── Designs ──
+function addDesign() {
+  const name = document.getElementById('d-name').value.trim();
+  if (!name) return toast('Please enter a design name', 'err');
+  designs.push({ id: Date.now(), name, tool: document.getElementById('d-tool').value, series: document.getElementById('d-series').value, date: document.getElementById('d-date').value || new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}), status: document.getElementById('d-status').value, drive: document.getElementById('d-drive').value });
+  save('designs', designs);
+  ['d-name','d-tool','d-series','d-date','d-drive'].forEach(id => document.getElementById(id).value='');
+  renderDesigns();
+  toast('Design logged ✓');
+}
 
+function delDesign(id) { designs = designs.filter(d => d.id !== id); save('designs', designs); renderDesigns(); }
+
+function renderDesigns() {
+  const tb = document.getElementById('design-tbody');
+  if (!designs.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">No designs logged yet</td></tr>'; return; }
+  const sc = {'Published':'b-green','In Printify':'b-blue','Ready to upload':'b-amber','In progress':'b-gray','Needs revision':'b-red'};
+  tb.innerHTML = designs.map(d => `<tr>
+    <td>${d.name}</td><td>${d.tool||'—'}</td><td>${d.series||'—'}</td><td>${d.date}</td>
+    <td><span class="badge ${sc[d.status]||'b-gray'}">${d.status}</span></td>
+    <td>${d.drive ? `<a href="${d.drive}" target="_blank" style="color:var(--blue);font-size:12px">Drive ↗</a>` : '—'}</td>
+    <td><button class="del" onclick="delDesign(${d.id})">✕</button></td>
+  </tr>`).join('');
+}
+
+// ── KPIs ──
+function updateKPIs() {
+  document.getElementById('k-products').textContent = PRODUCTS.length;
+  const totUnits  = orders.reduce((s,o) => s+o.qty, 0);
+  const totRev    = orders.reduce((s,o) => s+o.rev, 0);
+  const totProfit = orders.reduce((s,o) => s+o.profit, 0);
+  const totExp    = expenses.filter(e => e.status !== 'Cancelled').reduce((s,e) => s+e.cost, 0);
+  document.getElementById('k-orders').textContent   = totUnits;
+  document.getElementById('k-revenue').textContent  = '$'+totRev.toFixed(2);
+  document.getElementById('k-profit').textContent   = '$'+totProfit.toFixed(2);
+  document.getElementById('k-expenses').textContent = '$'+totExp.toFixed(2);
+}
+
+// ── Init ──
+document.getElementById('footer-date').textContent = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+document.getElementById('sync-label').textContent = 'Updated ' + new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
 renderProducts();
+renderOrders();
+renderPosts();
+renderExpenses();
+renderDesigns();
 </script>
 </body>
 </html>
